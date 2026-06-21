@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="무드튠(MoodTune) - 지금 나의 기분과 감정에 딱 맞는 음악을 추천받아 보세요.">
+  <title>무드튠 (MoodTune) - 기분 맞춤 음악 추천</title>
+  <!-- Pretendard Web Font CDN -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- 1. START SCREEN: Tag Selection -->
+    <section id="select-screen" class="view active">
+      <header class="main-header">
+        <h1 class="logo">🎵 MoodTune <span class="logo-sub">무드튠</span></h1>
+        <button id="btn-go-liked" class="btn btn-secondary btn-header-liked">
+          <svg class="icon heart-icon-nav" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          내가 좋아한 곡
+        </button>
+      </header>
+
+      <main class="select-main">
+        <div class="intro-text">
+          <h2>지금 어떤 기분이신가요?</h2>
+          <p>오늘의 무드를 선택해보세요. 딱 맞는 플레이리스트를 찾아드릴게요.</p>
+        </div>
+
+        <div class="tag-grid">
+          <button class="tag-btn" data-tag="신남" style="--tag-color-hue: 35;">
+            <span class="tag-emoji">🥳</span>
+            <span class="tag-name">신남</span>
+          </button>
+          <button class="tag-btn" data-tag="우울" style="--tag-color-hue: 260;">
+            <span class="tag-emoji">🌧️</span>
+            <span class="tag-name">우울</span>
+          </button>
+          <button class="tag-btn" data-tag="설렘" style="--tag-color-hue: 345;">
+            <span class="tag-emoji">💖</span>
+            <span class="tag-name">설렘</span>
+          </button>
+          <button class="tag-btn" data-tag="집중" style="--tag-color-hue: 200;">
+            <span class="tag-emoji">✍️</span>
+            <span class="tag-name">집중</span>
+          </button>
+          <button class="tag-btn" data-tag="편안" style="--tag-color-hue: 155;">
+            <span class="tag-emoji">🍵</span>
+            <span class="tag-name">편안</span>
+          </button>
+          <button class="tag-btn" data-tag="새벽감성" style="--tag-color-hue: 220;">
+            <span class="tag-emoji">🌌</span>
+            <span class="tag-name">새벽감성</span>
+          </button>
+        </div>
+
+        <div class="selection-actions">
+          <button id="btn-reset-tags" class="btn btn-tertiary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            선택 초기화
+          </button>
+          <button id="btn-get-recommendations" class="btn btn-primary" disabled>
+            음악 추천받기
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- 2. RESULT SCREEN: Recommendation Results -->
+    <section id="result-screen" class="view">
+      <header class="section-header">
+        <button id="btn-result-back" class="btn btn-icon-only" aria-label="이전 화면으로">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <h2 class="section-title">오늘 나의 무드 추천곡</h2>
+        <div style="width: 40px;"></div> <!-- Spacer to center title visually -->
+      </header>
+
+      <main class="result-main">
+        <!-- Dynamically loaded tag sections go here -->
+        <div id="result-sections-container"></div>
+
+        <div class="result-actions">
+          <button id="btn-reshuffle" class="btn btn-secondary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            다른 곡 추천받기
+          </button>
+          <button id="btn-share-result" class="btn btn-secondary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+            결과 공유하기
+          </button>
+          <button id="btn-reselect-tags" class="btn btn-primary">
+            태그 다시 선택하기
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- 3. LIKED SCREEN: Liked Songs -->
+    <section id="liked-screen" class="view">
+      <header class="section-header">
+        <button id="btn-liked-back" class="btn btn-icon-only" aria-label="이전 화면으로">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <h2 class="section-title">♥ 내가 좋아한 곡</h2>
+        <div style="width: 40px;"></div>
+      </header>
+
+      <main class="liked-main">
+        <!-- Liked songs list grid -->
+        <div id="liked-songs-container" class="liked-grid"></div>
+
+        <!-- Empty state warning -->
+        <div id="liked-empty-state" class="empty-state hidden">
+          <div class="empty-icon">💔</div>
+          <p class="empty-text">아직 좋아한 곡이 없어요.<br>추천받은 곡에서 하트를 눌러보세요!</p>
+        </div>
+
+        <div class="liked-actions">
+          <button id="btn-liked-to-home" class="btn btn-primary">
+            태그 선택으로 돌아가기
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- Toast Notification for Share confirmation -->
+    <div id="toast" class="toast hidden">링크 복사 성공!</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
